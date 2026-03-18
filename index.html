@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Finance Q&A Chatbot</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    #chatbox {
+      width: 400px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    #messages {
+      height: 300px;
+      overflow-y: scroll;
+      border-bottom: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .user { color: blue; }
+    .bot { color: green; }
+  </style>
+</head>
+<body>
+
+<h2>💰 FinYUG AI </h2>
+
+<div id="chatbox">
+  <div id="messages"></div>
+  <input type="text" id="userInput" placeholder="Ask about tax or retirement...">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function getBotReply(input) {
+  input = input.toLowerCase();
+
+  // Q&A LOGIC
+  if (input.includes("tax saving")) {
+    return "• Invest in ELSS\n• Use Section 80C (₹1.5L)\n• Health insurance (80D)";
+  }
+  else if (input.includes("retirement")) {
+    return "• Start early\n• Use PPF / NPS\n• Invest in mutual funds";
+  }
+  else if (input.includes("ppf")) {
+    return "PPF gives 7-8% returns and is tax-free under Section 80C.";
+  }
+  else if (input.includes("nps")) {
+    return "NPS helps retirement with extra ₹50,000 tax benefit (80CCD).";
+  }
+  else if (input.includes("hello") || input.includes("hi")) {
+    return "Hello! Ask me about tax or retirement 😊";
+  }
+  else {
+    return "Sorry, I don't understand. Please ask about tax or retirement.";
+  }
+}
+
+function sendMessage() {
+  let inputBox = document.getElementById("userInput");
+  let input = inputBox.value;
+  let messages = document.getElementById("messages");
+
+  if (input.trim() === "") return;
+
+  // Show user message
+  messages.innerHTML += `<p class="user"><b>You:</b> ${input}</p>`;
+
+  // Get bot reply
+  let reply = getBotReply(input);
+
+  // Show bot reply
+  messages.innerHTML += `<p class="bot"><b>Bot:</b> ${reply}</p>`;
+
+  inputBox.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>
